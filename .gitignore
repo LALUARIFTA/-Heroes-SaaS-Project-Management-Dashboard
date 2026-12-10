@@ -1,0 +1,7 @@
+/node_modules/
+/dist/
+/graphify-out/
+/.graphifyignore
+.env
+.env.*
+.DS_Store

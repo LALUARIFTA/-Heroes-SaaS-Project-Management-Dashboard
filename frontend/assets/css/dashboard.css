@@ -1,0 +1,80 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --accent-primary: #4F46E5;
+  --accent-hover: #4338CA;
+  --accent-soft: #EEF2FF;
+  --accent-border: #C7D2FE;
+  --accent-rgb: 79, 70, 229;
+}
+body {
+  font-family: 'Plus Jakarta Sans', 'Inter', system-ui, -apple-system, sans-serif;
+  background-color: #F1F5F9;
+  color: #0F172A;
+  -webkit-font-smoothing: antialiased;
+}
+/* Custom Slim Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: #CBD5E1;
+  border-radius: 9999px;
+  transition: background 0.2s ease;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--accent-primary);
+}
+/* Crisp SaaS Animations */
+@keyframes fadeSlideUp {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+.animate-enter {
+  animation: fadeSlideUp 0.38s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+.stagger-1 { animation-delay: 0.03s; }
+.stagger-2 { animation-delay: 0.07s; }
+.stagger-3 { animation-delay: 0.11s; }
+.stagger-4 { animation-delay: 0.15s; }
+
+/* Drag & Drop Kanban feedback */
+.kanban-card.dragging {
+  opacity: 0.5;
+  transform: scale(0.98);
+  border-color: var(--accent-primary);
+}
+.kanban-col.drag-over {
+  background-color: var(--accent-soft);
+  border-color: var(--accent-border);
+}
+/* Tooltip for Icon Rail */
+.rail-tooltip {
+  opacity: 0;
+  pointer-events: none;
+  transform: translateX(-4px);
+  transition: all 0.18s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.rail-btn:hover .rail-tooltip {
+  opacity: 1;
+  transform: translateX(0);
+}
+/* Brand dynamic utilities */
+.bg-brand-dyn { background-color: var(--accent-primary); }
+.bg-brand-dyn:hover { background-color: var(--accent-hover); }
+.text-brand-dyn { color: var(--accent-primary); }
+.bg-brand-soft-dyn { background-color: var(--accent-soft); }
+.border-brand-dyn { border-color: var(--accent-primary); }
+.ring-brand-dyn:focus { --tw-ring-color: var(--accent-primary); }

@@ -1,0 +1,19 @@
+{
+  "name": "heroes-project-management-dashboard",
+  "version": "1.0.0",
+  "private": true,
+  "description": "A static project management dashboard template",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "build": "node scripts/build.mjs && tailwindcss -i frontend/assets/css/dashboard.css -o dist/assets/css/dashboard.css --minify",
+    "check": "node --check frontend/assets/js/demo-data.js && node --check frontend/assets/js/dashboard.js && node --check scripts/build.mjs && node --check tailwind.config.cjs"
+  },
+  "dependencies": {
+    "chart.js": "4.6.3"
+  },
+  "devDependencies": {
+    "tailwindcss": "3.4.19"
+  }
+}
