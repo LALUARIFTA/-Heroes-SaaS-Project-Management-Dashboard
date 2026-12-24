@@ -215,7 +215,7 @@ function markAllNotificationsRead() {
   showToast('All notifications marked as read', 'info');
 }
 
-function togglePopover(id) {
+function toggleHeaderPopover(id) {
   const target = document.getElementById(id);
   const isHidden = target.classList.contains('hidden');
   closePopovers();
@@ -427,7 +427,7 @@ function renderProjectsTableSection(compact = true) {
         <table class="w-full text-left border-collapse min-w-[680px]">
           <thead>
             <tr class="border-b border-slate-200/80 text-xs font-medium text-slate-400">
-              <th class="py-3 pr-2 w-8"><input type="checkbox" ${allChecked ? 'checked' : ''} onchange="toggleSelectAllProjects(this.checked)" class="rounded border-slate-300 text-indigo-600 focus:ring-indigo-500 cursor-pointer" /></th>
+              <th class="py-3 pr-2 w-8"><input aria-label="Select all projects on this page" type="checkbox" ${allChecked ? 'checked' : ''} onchange="toggleSelectAllProjects(this.checked)" class="rounded border-slate-300 text-indigo-600 focus:ring-indigo-500 cursor-pointer" /></th>
               <th onclick="sortProjects('name')" class="py-3 px-2 cursor-pointer hover:text-slate-700 select-none">Project Name ${sortIcon('name')}</th>
               <th onclick="sortProjects('status')" class="py-3 px-2 cursor-pointer hover:text-slate-700 select-none">Status ${sortIcon('status')}</th>
               <th onclick="sortProjects('progress')" class="py-3 px-2 cursor-pointer hover:text-slate-700 select-none">Progress ${sortIcon('progress')}</th>
@@ -440,7 +440,7 @@ function renderProjectsTableSection(compact = true) {
             ${pageItems.length ? pageItems.map(p => `
               <tr class="group hover:bg-white/90 transition-colors">
                 <td class="py-3.5 pr-2">
-                  <input type="checkbox" ${ui.projSelected.has(p.id) ? 'checked' : ''} onchange="toggleSelectProject('${p.id}')" class="rounded border-slate-300 text-indigo-600 focus:ring-indigo-500 cursor-pointer" />
+                  <input aria-label="Select project ${escapeHtml(p.name)}" type="checkbox" ${ui.projSelected.has(p.id) ? 'checked' : ''} onchange="toggleSelectProject('${p.id}')" class="rounded border-slate-300 text-indigo-600 focus:ring-indigo-500 cursor-pointer" />
                 </td>
                 <td class="py-3.5 px-2">
                   <button onclick="openProjectDrawer('${p.id}')" class="text-left group/name">
@@ -1122,7 +1122,7 @@ function renderTasksView() {
               <tbody class="divide-y divide-slate-200/60 text-sm">
                 ${pageItems.map(t => `
                   <tr class="hover:bg-white transition-colors">
-                    <td class="py-3 pr-2"><input type="checkbox" ${ui.taskSelected.has(t.id) ? 'checked' : ''} onchange="ui.taskSelected.has('${t.id}')?ui.taskSelected.delete('${t.id}'):ui.taskSelected.add('${t.id}'); renderCurrentView()" class="rounded border-slate-300" /></td>
+                    <td class="py-3 pr-2"><input aria-label="Select task ${escapeHtml(t.title)}" type="checkbox" ${ui.taskSelected.has(t.id) ? 'checked' : ''} onchange="ui.taskSelected.has('${t.id}')?ui.taskSelected.delete('${t.id}'):ui.taskSelected.add('${t.id}'); renderCurrentView()" class="rounded border-slate-300" /></td>
                     <td class="py-3 px-2"><button onclick="openTaskDrawer('${t.id}')" class="font-semibold text-slate-900 hover:text-brand-dyn text-left">${escapeHtml(t.title)}</button></td>
                     <td class="py-3 px-2"><button onclick="advanceTaskStage('${t.id}')" class="px-2.5 py-1 rounded-lg bg-white border border-slate-200 text-xs font-medium hover:border-indigo-300">${t.stage}</button></td>
                     <td class="py-3 px-2">${priorityBadge(t.priority)}</td>

@@ -26,7 +26,7 @@
         <button id="mobile-menu-btn" onclick="toggleMobileSidebar()" class="lg:hidden p-2 rounded-xl bg-white border border-slate-200/80 text-slate-600 hover:text-slate-900 shadow-sm transition-colors" aria-label="Open menu">
           <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/></svg>
         </button>
-        <button onclick="navigate('dashboard')" class="flex items-center gap-2.5 group focus:outline-none">
+        <button onclick="navigate('dashboard')" aria-label="Heroes dashboard" class="flex items-center gap-2.5 group">
           <!-- Custom Geometric 4-Point Diamond/Sparkle SVG Logo -->
           <div class="w-9 h-9 rounded-xl bg-brand-soft-dyn flex items-center justify-center transition-transform duration-200 group-hover:scale-105">
             <svg class="w-6 h-6 text-brand-dyn" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -34,7 +34,7 @@
               <circle cx="16" cy="16" r="3" fill="#F8FAFC"/>
             </svg>
           </div>
-          <span class="font-bold text-xl tracking-tight text-slate-900">Heroes</span>
+          <span class="hidden min-[380px]:inline font-bold text-xl tracking-tight text-slate-900">Heroes</span>
         </button>
       </div>
 
@@ -52,8 +52,8 @@
       <!-- Right: User Profile + Notifications + Quick Settings -->
       <div class="flex items-center gap-2.5 sm:gap-3 shrink-0">
         <!-- Profile Block -->
-        <div class="relative">
-          <button onclick="togglePopover('profile-popover')" class="flex items-center gap-2.5 py-1.5 px-2 rounded-xl hover:bg-white/80 transition-colors text-left">
+        <div class="sm:relative">
+          <button onclick="toggleHeaderPopover('profile-popover')" class="flex items-center gap-2.5 py-1.5 px-2 rounded-xl hover:bg-white/80 transition-colors text-left">
             <img id="topbar-avatar" src="" alt="Rafael Hummer" class="w-9 h-9 rounded-full object-cover ring-2 ring-white shadow-sm" />
             <div class="hidden md:block leading-tight">
               <div id="topbar-user-name" class="font-semibold text-sm text-slate-900">Rafael Hummer</div>
@@ -61,7 +61,7 @@
             </div>
           </button>
           <!-- Profile Popover -->
-          <div id="profile-popover" class="hidden absolute right-0 mt-2 w-56 bg-white rounded-2xl border border-slate-200/90 shadow-xl p-2 z-50">
+          <div id="profile-popover" class="hidden absolute right-4 sm:right-0 mt-2 w-56 bg-white rounded-2xl border border-slate-200/90 shadow-xl p-2 z-50">
             <div class="px-3 py-2 border-b border-slate-100 mb-1">
               <p class="text-xs font-medium text-slate-400">Signed in as</p>
               <p id="popover-user-email" class="text-sm font-semibold text-slate-800 truncate">rafael@heroes.example</p>
@@ -78,13 +78,13 @@
         </div>
 
         <!-- Notification Bell -->
-        <div class="relative">
-          <button onclick="togglePopover('notif-popover')" class="relative w-10 h-10 rounded-xl bg-white border border-slate-200/80 flex items-center justify-center text-slate-600 hover:text-slate-900 hover:border-slate-300 shadow-[0_1px_2px_rgba(15,23,42,0.04)] transition-all" aria-label="Notifications">
+        <div class="sm:relative">
+          <button onclick="toggleHeaderPopover('notif-popover')" class="relative w-10 h-10 rounded-xl bg-white border border-slate-200/80 flex items-center justify-center text-slate-600 hover:text-slate-900 hover:border-slate-300 shadow-[0_1px_2px_rgba(15,23,42,0.04)] transition-all" aria-label="Notifications">
             <svg class="w-[18px] h-[18px]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9"/></svg>
             <span id="notif-dot" class="absolute top-2 right-2.5 w-2 h-2 rounded-full bg-brand-dyn ring-2 ring-white"></span>
           </button>
           <!-- Notifications Dropdown -->
-          <div id="notif-popover" class="hidden absolute right-0 mt-2 w-80 bg-white rounded-2xl border border-slate-200/90 shadow-xl overflow-hidden z-50">
+          <div id="notif-popover" class="hidden absolute inset-x-4 sm:left-auto sm:right-0 mt-2 sm:w-80 bg-white rounded-2xl border border-slate-200/90 shadow-xl overflow-hidden z-50">
             <div class="px-4 py-3 border-b border-slate-100 flex items-center justify-between">
               <span class="font-semibold text-sm text-slate-900">Notifications</span>
               <button onclick="markAllNotificationsRead()" class="text-xs font-medium text-brand-dyn hover:underline">Mark all read</button>
@@ -95,7 +95,7 @@
 
         <!-- Workspace Quick Settings (Target/Compass Icon) -->
         <div class="relative">
-          <button onclick="togglePopover('quick-settings-popover')" class="w-10 h-10 rounded-xl bg-white border border-slate-200/80 flex items-center justify-center text-slate-600 hover:text-slate-900 hover:border-slate-300 shadow-[0_1px_2px_rgba(15,23,42,0.04)] transition-all" aria-label="Workspace settings">
+          <button onclick="toggleHeaderPopover('quick-settings-popover')" class="w-10 h-10 rounded-xl bg-white border border-slate-200/80 flex items-center justify-center text-slate-600 hover:text-slate-900 hover:border-slate-300 shadow-[0_1px_2px_rgba(15,23,42,0.04)] transition-all" aria-label="Workspace settings">
             <svg class="w-[18px] h-[18px]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
           </button>
           <div id="quick-settings-popover" class="hidden absolute right-0 mt-2 w-64 bg-white rounded-2xl border border-slate-200/90 shadow-xl p-3 z-50 space-y-3">
@@ -134,7 +134,7 @@
               <svg class="w-6 h-6 text-brand-dyn" viewBox="0 0 32 32" fill="none"><path d="M16 2.5C17.2 9.4 22.6 14.8 29.5 16C22.6 17.2 17.2 22.6 16 29.5C14.8 22.6 9.4 17.2 2.5 16C9.4 14.8 14.8 9.4 16 2.5Z" fill="currentColor"/><circle cx="16" cy="16" r="3" fill="#F8FAFC"/></svg>
               <span class="font-bold text-lg text-slate-900">Heroes</span>
             </div>
-            <button onclick="toggleMobileSidebar()" class="p-1.5 rounded-lg text-slate-400 hover:text-slate-700">
+            <button aria-label="Close menu" onclick="toggleMobileSidebar()" class="p-1.5 rounded-lg text-slate-400 hover:text-slate-700">
               <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
             </button>
           </div>
@@ -170,7 +170,7 @@
   <div id="drawer-panel" class="fixed top-0 right-0 bottom-0 w-full max-w-md bg-white shadow-2xl z-50 transform translate-x-full transition-transform duration-300 ease-out flex flex-col border-l border-slate-200/80">
     <div class="px-6 py-4 border-b border-slate-100 flex items-center justify-between shrink-0">
       <h3 id="drawer-title" class="font-bold text-lg text-slate-900">Details</h3>
-      <button onclick="closeDrawer()" class="p-1.5 rounded-xl text-slate-400 hover:text-slate-700 hover:bg-slate-100 transition-colors">
+      <button aria-label="Close details" onclick="closeDrawer()" class="p-1.5 rounded-xl text-slate-400 hover:text-slate-700 hover:bg-slate-100 transition-colors">
         <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
       </button>
     </div>
