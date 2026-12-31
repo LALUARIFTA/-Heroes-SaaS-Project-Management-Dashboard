@@ -1,6 +1,6 @@
 # Heroes — Project Management Dashboard
 
-Dibuat oleh [Lalu Arif Trasna Ashari](https://github.com/LALUARIFTA)
+Dibuat oleh [Lalu Arif Trasna Ashari](https://github.com/LALUARIFTA) · [Portofolio](https://porto.laluarif.site/)
 
 Template frontend untuk dashboard manajemen proyek. Demo bisa langsung dicoba tanpa akun, API key, atau server backend.
 
